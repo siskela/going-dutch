@@ -1,0 +1,46 @@
+{
+  "stickers": [
+    { "id": "tulp", "emoji": "🌷", "nl": "de tulp", "en": "tulip" },
+    { "id": "fiets", "emoji": "🚲", "nl": "de fiets", "en": "bike" },
+    { "id": "stroopwafel", "emoji": "🧇", "nl": "de stroopwafel", "en": "syrup waffle" },
+    { "id": "kaas", "emoji": "🧀", "nl": "de kaas", "en": "cheese" },
+    { "id": "regen", "emoji": "🌧️", "nl": "de regen", "en": "rain" },
+    { "id": "eend", "emoji": "🦆", "nl": "de eend", "en": "duck" },
+    { "id": "friet", "emoji": "🍟", "nl": "de friet", "en": "chips" },
+    { "id": "pannenkoek", "emoji": "🥞", "nl": "de pannenkoek", "en": "pancake" },
+    { "id": "koe", "emoji": "🐄", "nl": "de koe", "en": "cow" },
+    { "id": "boot", "emoji": "🛶", "nl": "de boot", "en": "boat" },
+    { "id": "schaatsen", "emoji": "⛸️", "nl": "de schaatsen", "en": "ice skates" },
+    { "id": "haring", "emoji": "🐟", "nl": "de haring", "en": "herring" },
+    { "id": "paraplu", "emoji": "☂️", "nl": "de paraplu", "en": "umbrella" },
+    { "id": "kroon", "emoji": "👑", "nl": "de kroon", "en": "crown (Koningsdag!)" },
+    { "id": "hagelslag", "emoji": "🍫", "nl": "de hagelslag", "en": "chocolate sprinkles" },
+    { "id": "molen", "emoji": "🌬️", "nl": "de windmolen", "en": "windmill" },
+    { "id": "zon", "emoji": "☀️", "nl": "de zon", "en": "sun (rare!)" },
+    { "id": "oranje", "emoji": "🧡", "nl": "oranje", "en": "orange" }
+  ],
+  "outfits": {
+    "baby": [
+      { "id": "muts", "emoji": "🧶", "nl": "het mutsje", "en": "knitted hat" },
+      { "id": "strik", "emoji": "🎀", "nl": "de strik", "en": "bow" },
+      { "id": "zonnebril", "emoji": "🕶️", "nl": "de zonnebril", "en": "sunglasses" },
+      { "id": "kroontje", "emoji": "👑", "nl": "het kroontje", "en": "little crown" },
+      { "id": "bloem", "emoji": "🌼", "nl": "het bloemetje", "en": "little flower" },
+      { "id": "speen", "emoji": "🍼", "nl": "het flesje", "en": "bottle" }
+    ],
+    "dog": [
+      { "id": "sjaal", "emoji": "🧣", "nl": "de sjaal", "en": "scarf" },
+      { "id": "bal", "emoji": "🎾", "nl": "de bal", "en": "ball" },
+      { "id": "strik", "emoji": "🎀", "nl": "de strik", "en": "bow" },
+      { "id": "kroon", "emoji": "👑", "nl": "de kroon", "en": "crown" },
+      { "id": "bot", "emoji": "🦴", "nl": "het botje", "en": "little bone" },
+      { "id": "pet", "emoji": "🧢", "nl": "de pet", "en": "cap" }
+    ]
+  },
+  "cheers": [
+    "Goed zo!", "Lekker bezig!", "Top!", "Heel goed!", "Kanjer!", "Super!", "Prima!", "Netjes!", "Knap hoor!", "Yes!"
+  ],
+  "oops": [
+    "Bijna! Almost.", "No stress, you'll see it again at the end.", "Ach, happens to everyone.", "Close! Look at the answer and keep going.", "Mistakes = learning. Doorgaan!"
+  ]
+}

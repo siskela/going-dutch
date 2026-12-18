@@ -1,0 +1,15 @@
+[
+  { "id": "m-goedemorgen", "unit": "neighbours", "emoji": "👋", "title": "Say \"Goedemorgen!\" to three people on your walk", "nl": "Goedemorgen!", "xp": 40 },
+  { "id": "m-hoegaathet", "unit": "neighbours", "emoji": "💬", "title": "Ask a neighbour how they're doing, and listen to the whole answer", "nl": "Hoe gaat het met u?", "xp": 60 },
+  { "id": "m-weer", "unit": "neighbours", "emoji": "🌦️", "title": "Start a weather chat with someone", "nl": "Lekker weertje, hè?", "xp": 60 },
+  { "id": "m-ras", "unit": "neighbours", "emoji": "🐕", "title": "Ask another dog owner what breed their dog is", "nl": "Wat voor ras is het?", "xp": 60 },
+  { "id": "m-gezellig", "unit": "neighbours", "emoji": "✨", "title": "Use \"gezellig\" in a real conversation", "nl": "Gezellig!", "xp": 50 },
+  { "id": "m-nederlands", "unit": "neighbours", "emoji": "🇳🇱", "title": "When someone switches to English, ask to keep going in Dutch", "nl": "Ik wil graag in het Nederlands verder praten.", "xp": 80 },
+  { "id": "m-bestellen", "unit": "cafe", "emoji": "☕", "title": "Order your coffee fully in Dutch, extras included", "nl": "Een grote cappuccino met havermelk, graag.", "xp": 60 },
+  { "id": "m-bon", "unit": "cafe", "emoji": "🧾", "title": "Pay and answer \"Wil je de bon?\" in Dutch", "nl": "Nee, hoeft niet, dank je.", "xp": 50 },
+  { "id": "m-druk", "unit": "cafe", "emoji": "🙋", "title": "Ask the barista a small-talk question", "nl": "Druk gehad?", "xp": 60 },
+  { "id": "m-compliment", "unit": "ladies", "emoji": "💐", "title": "Answer a compliment about {baby} in Dutch", "nl": "Dank u wel, wat lief van u!", "xp": 60 },
+  { "id": "m-langzamer", "unit": "ladies", "emoji": "🐢", "title": "Ask someone to speak more slowly, in Dutch", "nl": "Kunt u dat iets langzamer zeggen?", "xp": 70 },
+  { "id": "m-afronden", "unit": "ladies", "emoji": "🚪", "title": "End a long chat politely with a reason and a wish", "nl": "Nou, ik moet weer verder. Fijne dag nog!", "xp": 70 },
+  { "id": "m-whatsapp", "unit": "ladies", "emoji": "📱", "title": "Send a neighbour a WhatsApp message in Dutch", "nl": "Hoi! Hoe gaat het?", "xp": 80 }
+]

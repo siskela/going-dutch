@@ -1,0 +1,10 @@
+{
+  "note": "Map of the neighbourhood. Places with a unit come from the unit files (their 'place' field). The places below are planned and show as 'coming soon'.",
+  "comingSoon": [
+    { "id": "supermarket", "name": "Supermarket", "nameNl": "De supermarkt", "emoji": "🛒" },
+    { "id": "daycare", "name": "Daycare", "nameNl": "Het kinderdagverblijf", "emoji": "🧸" },
+    { "id": "doctor", "name": "GP", "nameNl": "De huisarts", "emoji": "🩺" },
+    { "id": "babygroup", "name": "Baby group", "nameNl": "De babygroep", "emoji": "🍼" },
+    { "id": "gemeente", "name": "Town hall", "nameNl": "De gemeente", "emoji": "🏛️" }
+  ]
+}

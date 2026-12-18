@@ -1,0 +1,164 @@
+{
+  "id": "cafe",
+  "order": 2,
+  "title": "At the café",
+  "titleNl": "In het café",
+  "emoji": "☕",
+  "place": { "id": "cafe", "name": "The café", "nameNl": "Het café", "emoji": "☕" },
+  "intro": "Order exactly what you want, pay without panic, and chat with Daan behind the counter or the mum at the next table.",
+  "vocab": [
+    ["Wat mag het zijn?", "What can I get you?"],
+    ["voor hier", "for here"],
+    ["om mee te nemen", "to take away"],
+    ["havermelk", "oat milk"],
+    ["zonder suiker", "without sugar"],
+    ["een grote", "a large one"],
+    ["een kleine", "a small one"],
+    ["cafeïnevrij", "decaf"],
+    ["de slagroom", "whipped cream"],
+    ["afrekenen", "to pay the bill"],
+    ["pinnen", "to pay by card"],
+    ["contant", "cash"],
+    ["de bon", "the receipt"],
+    ["het apparaat", "the card machine"],
+    ["druk", "busy"],
+    ["rustig", "quiet"],
+    ["vrij", "free (seat)"],
+    ["bezet", "taken (seat)"],
+    ["een koffietje doen", "to grab a coffee"]
+  ],
+  "lessons": [
+    {
+      "id": "c1",
+      "title": "Bestellen",
+      "goal": "Order like a regular",
+      "exercises": [
+        { "type": "tip", "title": "Three ways to order", "text": "\"Mag ik een cappuccino?\" (can I have) and \"Ik wil graag een cappuccino\" (I'd like) are both polite. \"Doe maar een latte\" (I'll have a latte) is casual and very Dutch.", "nl": "Doe maar een latte, graag.", "en": "I'll have a latte, please." },
+        { "type": "listen", "who": "daan", "nl": "Hoi! Wat mag het zijn?", "en": "Hi! What can I get you?", "wrong": ["Hi! Where would you like to sit?", "Hi! Ready to pay?", "Hi! Busy day?"] },
+        { "type": "dialogue", "who": "daan", "line": "Wat mag het zijn?", "lineEn": "What can I get you?", "options": [
+          { "nl": "Mag ik een cappuccino?", "en": "Can I have a cappuccino?", "ok": true, "reply": { "nl": "Komt eraan!", "en": "Coming up!" } },
+          { "nl": "Doe maar een latte, graag.", "en": "I'll have a latte, please.", "ok": true, "reply": { "nl": "Prima!", "en": "Great!" } },
+          { "nl": "Ik ben een koffie.", "en": "I am a coffee.", "ok": false, "note": "Ik ben = I am 😄 Try \"Mag ik een koffie?\"" }
+        ] },
+        { "type": "speak", "nl": "Doe maar een latte, graag.", "en": "I'll have a latte, please." },
+        { "type": "listen", "who": "daan", "nl": "Voor hier of om mee te nemen?", "en": "For here or to take away?", "wrong": ["Small or large?", "With or without milk?", "Card or cash?"] },
+        { "type": "dialogue", "who": "daan", "line": "Voor hier of om mee te nemen?", "lineEn": "For here or to take away?", "options": [
+          { "nl": "Voor hier, graag.", "en": "For here, please.", "ok": true, "reply": { "nl": "Ga lekker zitten, ik breng het zo.", "en": "Have a seat, I'll bring it over." } },
+          { "nl": "Om mee te nemen.", "en": "To take away.", "ok": true, "reply": { "nl": "Komt eraan!", "en": "Coming right up!" } },
+          { "nl": "Ja, graag.", "en": "Yes, please.", "ok": false, "note": "It's either/or, so pick one: voor hier or om mee te nemen." }
+        ] },
+        { "type": "tip", "title": "meenemen splits up", "text": "Meenemen (take along) is a split verb: \"Ik neem het mee.\" In \"om mee te nemen\", te slides into the middle.", "nl": "Ik neem het mee.", "en": "I'll take it with me." },
+        { "type": "tiles", "en": "I'd like a tea, please.", "nl": "Ik wil graag een thee.", "extra": ["mag", "koffie"], "note": "graag does the job of please here." },
+        { "type": "speak", "nl": "Om mee te nemen, graag.", "en": "To take away, please." },
+        { "type": "type", "nl": "Een koffie verkeerd, alstublieft.", "en": "A koffie verkeerd (milky coffee), please." }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Precies zoals jij het wil",
+      "goal": "Customise your order",
+      "exercises": [
+        { "type": "listen", "who": "daan", "nl": "Welke melk wil je erin?", "en": "Which milk do you want in it?", "wrong": ["Do you want sugar in it?", "Do you want it hot?", "Which size do you want?"] },
+        { "type": "dialogue", "who": "daan", "line": "Welke melk wil je?", "lineEn": "Which milk would you like?", "options": [
+          { "nl": "Havermelk, graag.", "en": "Oat milk, please.", "ok": true, "reply": { "nl": "Goeie keuze.", "en": "Good choice." } },
+          { "nl": "Gewone melk is prima.", "en": "Regular milk is fine.", "ok": true, "reply": { "nl": "Top.", "en": "Great." } },
+          { "nl": "Zonder suiker.", "en": "Without sugar.", "ok": false, "note": "Suiker = sugar. He asked about milk 🥛" }
+        ] },
+        { "type": "match", "pairs": [["havermelk", "oat milk"], ["zonder suiker", "without sugar"], ["een grote", "a large one"], ["een kleine", "a small one"], ["cafeïnevrij", "decaf"]] },
+        { "type": "tip", "title": "met and zonder", "text": "Extras come after the drink with met (with) or zonder (without).", "nl": "Een grote cappuccino met havermelk.", "en": "A large cappuccino with oat milk." },
+        { "type": "speak", "nl": "Een grote cappuccino met havermelk, graag.", "en": "A large cappuccino with oat milk, please." },
+        { "type": "tiles", "en": "A small tea without sugar.", "nl": "Een kleine thee zonder suiker.", "extra": ["met", "grote"] },
+        { "type": "dialogue", "who": "daan", "line": "Wil je er iets lekkers bij?", "lineEn": "Would you like something sweet with it?", "options": [
+          { "nl": "Ja, doe maar een stuk appeltaart.", "en": "Yes, I'll have a piece of apple pie.", "ok": true, "reply": { "nl": "Met slagroom?", "en": "With whipped cream?" } },
+          { "nl": "Nee, dank je, alleen de koffie.", "en": "No thanks, just the coffee.", "ok": true, "reply": { "nl": "Prima!", "en": "Sure!" } },
+          { "nl": "Ja, ik ben lekker.", "en": "Yes, I'm tasty.", "ok": false, "note": "\"Ik ben lekker\" means \"I'm tasty\" 😳" }
+        ] },
+        { "type": "listen", "who": "daan", "nl": "Met slagroom?", "en": "With whipped cream?", "wrong": ["With a spoon?", "With sugar?", "With ice?"] },
+        { "type": "speak", "nl": "Ja, graag! Met slagroom.", "en": "Yes, please! With whipped cream." },
+        { "type": "write", "who": "fleur", "message": "Ik haal koffie, wil jij ook iets?", "messageEn": "I'm getting coffee, do you want anything?", "task": "Reply: yes please, a small latte with oat milk!", "answers": ["Ja graag, een kleine latte met havermelk!", "Ja, lekker! Een kleine latte met havermelk, graag."], "keywords": ["kleine", "latte", "havermelk"] }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Afrekenen",
+      "goal": "Pay without a single panic",
+      "exercises": [
+        { "type": "tip", "title": "Numbers flip around", "text": "Dutch says 24 as vierentwintig: four-and-twenty. Prices sound like \"vier euro twintig\" for €4.20.", "nl": "Dat wordt dan vier euro twintig.", "en": "That'll be four euros twenty." },
+        { "type": "listen", "who": "daan", "nl": "Dat wordt dan vier euro twintig.", "en": "That'll be €4.20.", "wrong": ["That'll be €14.20.", "That'll be €4.12.", "That'll be €40.20."] },
+        { "type": "type", "nl": "Dat is dan zes euro vijftig.", "en": "That'll be €6.50." },
+        { "type": "dialogue", "who": "daan", "line": "Pinnen of contant?", "lineEn": "Card or cash?", "options": [
+          { "nl": "Pinnen, graag.", "en": "Card, please.", "ok": true, "reply": { "nl": "Gaat je gang.", "en": "Go ahead." } },
+          { "nl": "Kan ik met mijn telefoon betalen?", "en": "Can I pay with my phone?", "ok": true, "reply": { "nl": "Ja hoor, houd hem maar tegen het apparaat.", "en": "Sure, just hold it against the machine." } },
+          { "nl": "Ja, graag.", "en": "Yes, please.", "ok": false, "note": "Either/or again: pinnen (card) or contant (cash)." }
+        ] },
+        { "type": "speak", "nl": "Kan ik met mijn telefoon betalen?", "en": "Can I pay with my phone?" },
+        { "type": "listen", "who": "daan", "nl": "Mag ik afrekenen?", "en": "Can I pay, please?", "wrong": ["Can I order?", "Can I sit here?", "Can I see the menu?"] },
+        { "type": "match", "pairs": [["afrekenen", "to pay the bill"], ["pinnen", "to pay by card"], ["contant", "cash"], ["de bon", "the receipt"], ["het apparaat", "the card machine"]] },
+        { "type": "dialogue", "who": "daan", "line": "Wil je de bon?", "lineEn": "Do you want the receipt?", "options": [
+          { "nl": "Nee, hoeft niet, dank je.", "en": "No need, thanks.", "ok": true, "reply": { "nl": "Fijne dag!", "en": "Have a nice day!" } },
+          { "nl": "Ja, graag.", "en": "Yes, please.", "ok": true, "reply": { "nl": "Alsjeblieft.", "en": "Here you go." } },
+          { "nl": "Nee, ik zit vol.", "en": "No, I'm full.", "ok": false, "note": "\"Ik zit vol\" = I'm full 😄 Bon = receipt." }
+        ] },
+        { "type": "tiles", "en": "Can I pay by card?", "nl": "Kan ik met mijn kaart betalen?", "extra": ["pinnen", "de"] },
+        { "type": "speak", "nl": "Mag ik afrekenen, alstublieft?", "en": "Can I pay, please?" }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Kletsen met Daan",
+      "goal": "Small talk with the barista",
+      "exercises": [
+        { "type": "listen", "who": "daan", "nl": "Hé, wie hebben we daar? Wat een kleintje!", "en": "Hey, who have we got here? What a little one!", "wrong": ["Hey, where are you going? It's busy!", "Hey, is that your dog? So cute!", "Hey, haven't seen you in a while!"] },
+        { "type": "dialogue", "who": "daan", "line": "Hoe is het vandaag?", "lineEn": "How's it going today?", "options": [
+          { "nl": "Goed! Even lekker koffie met de kleine.", "en": "Good! Just a nice coffee with the little one.", "ok": true, "reply": { "nl": "Gezellig! Goed plan.", "en": "Nice! Good plan." } },
+          { "nl": "Prima. En met jou? Druk?", "en": "Fine. And you? Busy?", "ok": true, "reply": { "nl": "Nou, vanochtend wel!", "en": "Well, this morning, yes!" } },
+          { "nl": "Een cappuccino.", "en": "A cappuccino.", "ok": false, "note": "He's asking how you are. Order in a sec 😄" }
+        ] },
+        { "type": "tip", "title": "Chat is ping-pong", "text": "After you answer, hit the ball back: \"En met jou?\", \"En jij?\", \"Druk gehad?\". Dutch chats die fast without it.", "nl": "En jij? Druk gehad?", "en": "And you? Been busy?" },
+        { "type": "dialogue", "who": "daan", "line": "Ik heb straks pauze, gelukkig.", "lineEn": "I've got a break soon, luckily.", "options": [
+          { "nl": "Lekker! Druk gehad?", "en": "Nice! Been busy?", "ok": true, "reply": { "nl": "Ja, vanochtend wel. Nu is het rustig.", "en": "Yes, this morning. It's quiet now." } },
+          { "nl": "Nou, verdiend!", "en": "Well, you've earned it!", "ok": true, "reply": { "nl": "Haha, dank je!", "en": "Haha, thanks!" } },
+          { "nl": "Ik ook pauze.", "en": "Me also break.", "ok": false, "note": "Close! Every Dutch sentence needs a verb: \"Ik heb ook pauze.\"" }
+        ] },
+        { "type": "speak", "nl": "Lekker! Druk gehad?", "en": "Nice! Been busy?" },
+        { "type": "listen", "who": "daan", "nl": "Honden zijn hier ook welkom, hoor.", "en": "Dogs are welcome here too, you know.", "wrong": ["Dogs have to stay outside.", "Dogs get a free biscuit here.", "Is your dog thirsty?"] },
+        { "type": "dialogue", "who": "daan", "line": "Wil {dog} een bakje water?", "lineEn": "Would {dog} like a bowl of water?", "options": [
+          { "nl": "Ja, graag! Wat lief.", "en": "Yes please! How sweet.", "ok": true, "reply": { "nl": "Alsjeblieft, {dog}!", "en": "Here you go, {dog}!" } },
+          { "nl": "Nee, dank je, {dze} heeft net gedronken.", "en": "No thanks, {dshe} just had a drink.", "ok": true, "reply": { "nl": "Oké, zeg het maar als {dze} dorst heeft.", "en": "Okay, just say if {dshe}'s thirsty." } },
+          { "nl": "Ja, een cappuccino.", "en": "Yes, a cappuccino.", "ok": false, "note": "For {dog}? Fancy dog 😄" }
+        ] },
+        { "type": "tiles", "en": "{Dshe} just had a drink.", "nl": "{Dze} heeft net gedronken.", "extra": ["is", "drinkt"] },
+        { "type": "speak", "nl": "Wat lief, dank je wel!", "en": "How sweet, thank you!" },
+        { "type": "type", "nl": "Tot de volgende keer!", "en": "Until next time!" }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Het tafeltje naast je",
+      "goal": "Make a new friend at the next table",
+      "exercises": [
+        { "type": "dialogue", "who": "sanne", "line": "Is deze plek nog vrij?", "lineEn": "Is this seat still free?", "options": [
+          { "nl": "Ja hoor, ga je gang.", "en": "Sure, go ahead.", "ok": true, "reply": { "nl": "Dank je!", "en": "Thanks!" } },
+          { "nl": "Nee, sorry, die is bezet.", "en": "No, sorry, it's taken.", "ok": true, "reply": { "nl": "Geen probleem.", "en": "No problem." } },
+          { "nl": "Ja, ik ben vrij.", "en": "Yes, I'm free.", "ok": false, "note": "\"Ik ben vrij\" = I'm off work. The seat: \"Ja, die is vrij.\"" }
+        ] },
+        { "type": "listen", "who": "sanne", "nl": "Hoe oud is {ze}? Die van mij is net twee geworden.", "en": "How old is {she}? Mine just turned two.", "wrong": ["How old is {she}? Mine is turning two soon.", "Is {she} two? Mine is too.", "How old is {she}? Mine is twelve."] },
+        { "type": "dialogue", "who": "sanne", "line": "Mijn zoontje was ook zo'n slechte slaper.", "lineEn": "My little boy was such a bad sleeper too.", "options": [
+          { "nl": "Echt? Hoe lang duurde dat?", "en": "Really? How long did that last?", "ok": true, "reply": { "nl": "Nou, tot hij één was, ongeveer.", "en": "Well, until he was one, roughly." } },
+          { "nl": "Ach, dus het wordt beter!", "en": "Oh, so it gets better!", "ok": true, "reply": { "nl": "Echt waar, het wordt beter.", "en": "Honestly, it gets better." } },
+          { "nl": "Leuk!", "en": "Nice!", "ok": false, "note": "A bad sleeper isn't leuk 😅 Try \"Echt?\" or \"Ach!\"" }
+        ] },
+        { "type": "speak", "nl": "Echt? Hoe lang duurde dat?", "en": "Really? How long did that last?" },
+        { "type": "tip", "title": "Koffietje? Momentje!", "text": "The -je ending also makes things casual and friendly: \"een koffietje doen\" (grab a coffee), \"momentje!\" (just a sec!).", "nl": "Zullen we een keer een koffietje doen?", "en": "Shall we grab a coffee sometime?" },
+        { "type": "listen", "who": "sanne", "nl": "Zullen we een keer samen een koffietje doen?", "en": "Shall we grab a coffee together sometime?", "wrong": ["Shall we order another coffee?", "Do you come here every day?", "Shall I get you a coffee?"] },
+        { "type": "dialogue", "who": "sanne", "mode": "speak", "line": "Zullen we een keer samen een koffietje doen?", "lineEn": "Shall we grab a coffee together sometime?", "options": [
+          { "nl": "Ja, leuk! Wanneer kan jij?", "en": "Yes, nice! When can you?", "ok": true, "reply": { "nl": "Donderdagochtend?", "en": "Thursday morning?" } },
+          { "nl": "Gezellig! Zullen we nummers uitwisselen?", "en": "Lovely! Shall we swap numbers?", "ok": true, "reply": { "nl": "Goed idee!", "en": "Good idea!" } }
+        ] },
+        { "type": "tiles", "en": "Shall we swap numbers?", "nl": "Zullen we nummers uitwisselen?", "extra": ["willen", "de"] },
+        { "type": "write", "who": "sanne", "message": "Hoi, met Sanne van het café! Donderdag om tien uur koffie?", "messageEn": "Hi, it's Sanne from the café! Coffee on Thursday at ten?", "task": "Reply: Nice! Thursday at ten is good. See you then!", "answers": ["Leuk! Donderdag om tien uur is goed. Tot dan!", "Gezellig! Donderdag om tien uur is prima. Tot dan!"], "keywords": ["donderdag", "tien", "tot"] },
+        { "type": "speak", "nl": "Donderdag om tien uur is goed. Tot dan!", "en": "Thursday at ten is good. See you then!" }
+      ]
+    }
+  ]
+}

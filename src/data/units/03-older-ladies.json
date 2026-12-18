@@ -1,0 +1,162 @@
+{
+  "id": "ladies",
+  "order": 3,
+  "title": "Chatting with older ladies",
+  "titleNl": "Kletsen met de dames",
+  "emoji": "👵",
+  "place": { "id": "bench", "name": "The park bench", "nameNl": "Het bankje", "emoji": "🪑" },
+  "intro": "Mevrouw Jansen and Mevrouw de Boer love the baby, love the dog, and talk fast. Take compliments, follow the ramble and exit politely.",
+  "vocab": [
+    ["Wat lief van u!", "How kind of you!"],
+    ["Vindt u?", "Do you think so?"],
+    ["lijken op", "to look like"],
+    ["het plaatje", "the picture (a beauty)"],
+    ["de kinderwagen", "the pram"],
+    ["de speen", "the dummy"],
+    ["de luier", "the nappy"],
+    ["het valt mee", "it's not too bad"],
+    ["vrolijk", "cheerful"],
+    ["pluizig", "fluffy"],
+    ["blaffen", "to bark"],
+    ["verharen", "to shed (hair)"],
+    ["uitlaten", "to walk (the dog)"],
+    ["bedoelen", "to mean"],
+    ["Gefeliciteerd!", "Congratulations!"],
+    ["Ik moet weer verder.", "I need to get going."],
+    ["Doe voorzichtig!", "Take care!"],
+    ["Het was gezellig!", "It was nice chatting!"]
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Complimentjes",
+      "goal": "Take a compliment like a pro",
+      "exercises": [
+        { "type": "tip", "title": "Taking compliments", "text": "Older ladies hand out compliments constantly. Two easy replies cover almost all of them. And use u, unless she tells you otherwise.", "nl": "Dank u wel, wat lief van u!", "en": "Thank you, how kind of you!" },
+        { "type": "listen", "who": "jansen", "nl": "Wat een plaatje is {ze}, zeg!", "en": "What a picture {she} is!", "wrong": ["What a lot of hair {she} has!", "What a big girl {she} is!", "What a sleepy little one!"] },
+        { "type": "dialogue", "who": "jansen", "line": "Wat een plaatje is {ze}, zeg!", "lineEn": "What a picture {she} is!", "options": [
+          { "nl": "Dank u wel, wat lief van u!", "en": "Thank you, how kind of you!", "ok": true, "reply": { "nl": "Nee, echt waar, een prachtig kindje.", "en": "No, really, a beautiful child." } },
+          { "nl": "Ja, hè? We zijn er heel blij mee.", "en": "Isn't {she}? We're so happy with {herO}.", "ok": true, "reply": { "nl": "Dat zie ik, dat zie ik.", "en": "I can tell, I can tell." } },
+          { "nl": "Nee, dat is niet waar.", "en": "No, that's not true.", "ok": false, "note": "Dutch modesty is real, but this sounds harsh! A smile and \"dank u\" is plenty." }
+        ] },
+        { "type": "speak", "nl": "Dank u wel, wat lief van u!", "en": "Thank you, how kind of you!" },
+        { "type": "listen", "who": "jansen", "nl": "{Ze} lijkt precies op u!", "en": "{She} looks just like you!", "wrong": ["{She} likes you so much!", "{She} is just like my granddaughter!", "{She} looks tired today!"] },
+        { "type": "dialogue", "who": "jansen", "line": "{Ze} lijkt precies op u!", "lineEn": "{She} looks just like you!", "options": [
+          { "nl": "Vindt u? Iedereen zegt iets anders!", "en": "Do you think so? Everyone says something different!", "ok": true, "reply": { "nl": "Haha, zo gaat dat altijd.", "en": "Haha, it's always like that." } },
+          { "nl": "Ja, vindt u ook?", "en": "Yes, you think so too?", "ok": true, "reply": { "nl": "Zeker, die ogen!", "en": "Definitely, those eyes!" } },
+          { "nl": "Ik lijk op de hond.", "en": "I look like the dog.", "ok": false, "note": "😂 Try \"Vindt u?\" (do you think so?)" }
+        ] },
+        { "type": "tip", "title": "Vindt u? vs Vind je?", "text": "With u, the verb gets a -t: \"Vindt u?\". With je and the verb in front, it doesn't: \"Vind je?\". Same sound, different spelling.", "nl": "Vindt u? Vind je?", "en": "Do you think so? (polite / casual)" },
+        { "type": "tiles", "en": "Do you think so? Thank you!", "nl": "Vindt u? Dank u wel!", "extra": ["vind", "je"] },
+        { "type": "listen", "who": "boer", "nl": "Wat heeft {ze} mooie oogjes.", "en": "What lovely little eyes {she} has.", "wrong": ["What lovely little ears {she} has.", "What a lovely little hat {she} has.", "What lovely little hands {she} has."] },
+        { "type": "speak", "nl": "Ja, hè? Wij vinden {haar} ook heel lief.", "en": "Isn't {she}? We think {she}'s very sweet too." }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Over de baby",
+      "goal": "Answer the classic baby questions",
+      "exercises": [
+        { "type": "dialogue", "who": "jansen", "line": "Is het uw eerste?", "lineEn": "Is this your first?", "options": [
+          { "nl": "Ja, ons eerste kindje.", "en": "Yes, our first little one.", "ok": true, "reply": { "nl": "Ach, wat bijzonder.", "en": "Oh, how special." } },
+          { "nl": "Nee, ons tweede.", "en": "No, our second.", "ok": true, "reply": { "nl": "O, dan weet u het allemaal al!", "en": "Oh, then you know it all already!" } },
+          { "nl": "Nee, {ze} is {age}.", "en": "No, {she} is {ageEn} old.", "ok": false, "note": "She asked if it's your first child, not the age." }
+        ] },
+        { "type": "dialogue", "who": "jansen", "line": "Hoe heet {ze}?", "lineEn": "What's {her} name?", "options": [
+          { "nl": "{Ze} heet {baby}.", "en": "{Her} name is {baby}.", "ok": true, "reply": { "nl": "{baby}! Wat een mooie naam.", "en": "{baby}! What a lovely name." } },
+          { "nl": "Ik heet {baby}.", "en": "My name is {baby}.", "ok": false, "note": "Ik heet = my name is. For the baby: \"{Ze} heet {baby}.\"" },
+          { "nl": "{Ze} is {age}.", "en": "{She} is {ageEn} old.", "ok": false, "note": "That's the age! Hoe heet = what's the name." }
+        ] },
+        { "type": "tiles", "en": "{She} was born in {monthEn}.", "nl": "{Ze} is in {month} geboren.", "extra": ["heeft", "was"], "note": "Being born uses zijn, not hebben: ik ben geboren, {ze} is geboren." },
+        { "type": "speak", "nl": "{Ze} is in {month} geboren.", "en": "{She} was born in {monthEn}." },
+        { "type": "listen", "who": "boer", "nl": "Wordt {ze} 's nachts nog vaak wakker?", "en": "Does {she} still wake up a lot at night?", "wrong": ["Does {she} still sleep a lot during the day?", "Does {she} cry a lot at night?", "Is {she} awake right now?"] },
+        { "type": "dialogue", "who": "boer", "line": "Krijgt u wel genoeg slaap?", "lineEn": "Are you getting enough sleep?", "options": [
+          { "nl": "Nou, niet echt! Maar het gaat wel.", "en": "Well, not really! But it's okay.", "ok": true, "reply": { "nl": "Ach, dat hoort erbij, kindje.", "en": "Ah, that comes with it, dear." } },
+          { "nl": "Ja hoor, het valt mee.", "en": "Yes, it's not too bad.", "ok": true, "reply": { "nl": "Nou, dan heeft u geluk!", "en": "Well, then you're lucky!" } },
+          { "nl": "Ik slaap in de kinderwagen.", "en": "I sleep in the pram.", "ok": false, "note": "Tempting 😴 but no." }
+        ] },
+        { "type": "speak", "nl": "Nou, niet echt! Maar het gaat wel.", "en": "Well, not really! But it's okay." },
+        { "type": "tip", "title": "Het valt mee", "text": "\"Het valt mee\" = it's not as bad as you'd think. \"Het valt tegen\" = it's worse than expected. You'll hear both every day.", "nl": "Het valt mee!", "en": "It's not too bad!" },
+        { "type": "match", "pairs": [["de kinderwagen", "the pram"], ["de speen", "the dummy"], ["de luier", "the nappy"], ["doorslapen", "to sleep through"], ["het valt mee", "it's not too bad"]] },
+        { "type": "listen", "who": "boer", "nl": "{Ze} lacht al, hè? Wat een vrolijk kindje.", "en": "{She}'s already smiling, isn't {she}? What a cheerful little one.", "wrong": ["{She}'s already crawling, isn't {she}? What a strong little one.", "{She}'s crying, isn't {she}? Poor little one.", "{She}'s already talking, isn't {she}? What a clever little one."] }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Over de hond",
+      "goal": "Talk about {dog} with the dog lovers",
+      "exercises": [
+        { "type": "dialogue", "who": "jansen", "line": "En wie is dit lieve hondje?", "lineEn": "And who's this sweet little dog?", "options": [
+          { "nl": "Dit is {dog}.", "en": "This is {dog}.", "ok": true, "reply": { "nl": "Dag {dog}! Wat een mooie vacht.", "en": "Hello {dog}! What a lovely coat." } },
+          { "nl": "Dat is onze hond, {dog}.", "en": "That's our dog, {dog}.", "ok": true, "reply": { "nl": "Wat een braaf beest.", "en": "What a well-behaved animal." } },
+          { "nl": "Dit is {baby}.", "en": "This is {baby}.", "ok": false, "note": "Wrong family member 😄" }
+        ] },
+        { "type": "tip", "title": "Wat is het voor een?", "text": "\"Wat voor…?\" and \"Wat is het voor een?\" both mean \"what kind of…?\". The second one splits the words around \"het\".", "nl": "Wat is het voor een hond?", "en": "What kind of dog is it?" },
+        { "type": "dialogue", "who": "boer", "line": "Wat een pluizig hondje! Wat is het voor een?", "lineEn": "What a fluffy little dog! What kind is it?", "options": [
+          { "nl": "Het is een {breed}.", "en": "It's a {breedEn}.", "ok": true, "reply": { "nl": "Nooit van gehoord, maar wat een schatje.", "en": "Never heard of it, but what a sweetie." } },
+          { "nl": "{Dze} is {dog}.", "en": "{Dshe} is {dog}.", "ok": false, "note": "That's the name. She wants the kind of dog." },
+          { "nl": "Ja, heel pluizig.", "en": "Yes, very fluffy.", "ok": false, "note": "True! But she asked what kind it is." }
+        ] },
+        { "type": "listen", "who": "boer", "nl": "Verhaart {dze} erg?", "en": "Does {dshe} shed a lot?", "wrong": ["Does {dshe} bark a lot?", "Does {dshe} eat a lot?", "Does {dshe} walk far?"] },
+        { "type": "dialogue", "who": "boer", "line": "Blaft {dze} veel?", "lineEn": "Does {dshe} bark a lot?", "options": [
+          { "nl": "Nee, {dze} is heel rustig.", "en": "No, {dshe}'s very calm.", "ok": true, "reply": { "nl": "Wat fijn.", "en": "How nice." } },
+          { "nl": "Soms, als de postbode komt!", "en": "Sometimes, when the postman comes!", "ok": true, "reply": { "nl": "Haha, die van mij ook!", "en": "Haha, mine too!" } },
+          { "nl": "Ja, {dze} eet veel.", "en": "Yes, {dshe} eats a lot.", "ok": false, "note": "Blaffen = bark, eten = eat." }
+        ] },
+        { "type": "speak", "nl": "Soms, als de postbode komt!", "en": "Sometimes, when the postman comes!" },
+        { "type": "match", "pairs": [["blaffen", "to bark"], ["verharen", "to shed"], ["de riem", "the lead"], ["uitlaten", "to walk the dog"], ["het asiel", "the animal shelter"]] },
+        { "type": "tiles", "en": "{Dshe} is a bit shy with strangers.", "nl": "{Dze} is een beetje verlegen bij vreemden.", "extra": ["met", "heel"] },
+        { "type": "speak", "nl": "We hebben {dhem} uit het asiel gehaald.", "en": "We got {dherO} from a shelter." },
+        { "type": "type", "nl": "Mag {baby} {dhem} aaien?", "en": "Can {baby} pet {dherO}?" }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "De snelle mevrouw",
+      "goal": "Follow fast talk without freezing",
+      "exercises": [
+        { "type": "tip", "title": "You don't need every word", "text": "Catch the key words (who? what? when?), nod, and keep it going with \"O ja?\" or \"Echt waar?\". Lost? Ask her to slow down: nobody minds.", "nl": "O ja? Echt waar?", "en": "Oh yes? Really?" },
+        { "type": "fast", "who": "boer", "nl": "Ach, ik had vroeger ook zo'n hondje, hoor, maar die is al lang dood, die is zestien geworden, dat is heel oud voor een hond.", "en": "Oh, I used to have a little dog like that too, but it died long ago, it lived to sixteen, that's very old for a dog.", "question": "What happened to her dog?", "answer": "It lived to 16 and died long ago", "wrong": ["It ran away when it was young", "It lives with her daughter now"] },
+        { "type": "fast", "who": "jansen", "nl": "Mijn kleindochter is ook net bevallen, van een jongetje, Thijs heet hij, en die slaapt ook nooit, net als die van u.", "en": "My granddaughter just had a baby too, a little boy called Thijs, and he never sleeps either, just like yours.", "question": "Who just had a baby?", "answer": "Her granddaughter", "wrong": ["Her daughter", "Her neighbour"] },
+        { "type": "dialogue", "who": "jansen", "line": "…en die slaapt ook nooit, net als die van u!", "lineEn": "…and he never sleeps either, just like yours!", "options": [
+          { "nl": "Echt waar? Gefeliciteerd!", "en": "Really? Congratulations!", "ok": true, "reply": { "nl": "Dank je, kindje!", "en": "Thank you, dear!" } },
+          { "nl": "O ja? Hoe oud is hij?", "en": "Oh yes? How old is he?", "ok": true, "reply": { "nl": "Drie weken! Nog piepklein.", "en": "Three weeks! Still tiny." } },
+          { "nl": "Ja, ik slaap ook nooit.", "en": "Yes, I never sleep either.", "ok": false, "note": "Relatable 😂 but she's talking about the new baby. \"Gefeliciteerd!\" would be sweet." }
+        ] },
+        { "type": "speak", "nl": "Echt waar? Gefeliciteerd!", "en": "Really? Congratulations!" },
+        { "type": "fast", "who": "boer", "nl": "Het wordt morgen weer regen, hebben ze gezegd, dus als u met de kleine wil wandelen, moet u het vandaag doen.", "en": "They said it'll rain again tomorrow, so if you want to go for a walk with the little one, you should do it today.", "question": "What's her advice?", "answer": "Walk today, it rains tomorrow", "wrong": ["Stay inside today, it's going to rain", "Walk tomorrow, it'll be sunny"] },
+        { "type": "dialogue", "who": "boer", "mode": "speak", "line": "Snapt u wat ik bedoel?", "lineEn": "Do you get what I mean?", "options": [
+          { "nl": "Sorry, kunt u dat iets langzamer zeggen?", "en": "Sorry, could you say that a bit more slowly?", "ok": true, "reply": { "nl": "Natuurlijk. Morgen. Gaat. Het. Regenen.", "en": "Of course. Tomorrow. It's. Going. To. Rain." } },
+          { "nl": "Ja, ik ga vandaag wandelen.", "en": "Yes, I'll go for a walk today.", "ok": true, "reply": { "nl": "Goed zo!", "en": "Good!" } }
+        ] },
+        { "type": "listen", "who": "boer", "nl": "Wat een hondenweer, hè?", "en": "What awful weather, eh? (lit. dog weather)", "wrong": ["What a lot of dogs today, eh?", "What a nice day for the dog, eh?", "What a big dog, eh?"] },
+        { "type": "speak", "nl": "Wat bedoelt u met hondenweer?", "en": "What do you mean by hondenweer?" },
+        { "type": "fast", "who": "jansen", "nl": "Nou, ik moet nog even naar de Jumbo, want mijn zoon komt vanavond eten en ik heb niks in huis.", "en": "Well, I still need to pop to the Jumbo, because my son is coming for dinner tonight and I've got nothing in.", "question": "Why is she going to the supermarket?", "answer": "Her son is coming for dinner", "wrong": ["She's run out of coffee", "It's her granddaughter's birthday"] }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Netjes afronden",
+      "goal": "Escape a long chat, politely",
+      "exercises": [
+        { "type": "tip", "title": "A clear exit isn't rude", "text": "Dutch people find a clear exit totally normal. Give a short reason and a warm wish.", "nl": "Nou, ik moet weer verder, hoor.", "en": "Well, I need to get going." },
+        { "type": "listen", "who": "jansen", "nl": "Nou, ik moet weer verder, hoor.", "en": "Well, I need to get going.", "wrong": ["Well, I'll walk a bit further with you.", "Well, I'll see you again soon.", "Well, I have to go home now, it's late."] },
+        { "type": "speak", "nl": "Nou, ik moet weer verder, hoor.", "en": "Well, I need to get going." },
+        { "type": "dialogue", "who": "jansen", "line": "…en toen zei mijn buurvrouw dat het hek kapot was, nou ja…", "lineEn": "…and then my neighbour said the gate was broken, well…", "options": [
+          { "nl": "Ach, wat vervelend. Nou, {baby} krijgt zo honger, we gaan naar huis.", "en": "Oh, how annoying. Well, {baby} will be hungry soon, we're heading home.", "ok": true, "reply": { "nl": "Ja, ga maar gauw, kindje!", "en": "Yes, off you go, dear!" } },
+          { "nl": "Sorry, ik moet weer verder. Het was gezellig!", "en": "Sorry, I need to get going. It was lovely!", "ok": true, "reply": { "nl": "Ja, heel gezellig. Tot gauw!", "en": "Yes, lovely. See you soon!" } },
+          { "nl": "Doei!", "en": "Bye!", "ok": false, "note": "A bit abrupt mid-story 😅 Add a reason first." }
+        ] },
+        { "type": "match", "pairs": [["Het was gezellig!", "It was nice chatting!"], ["Ik moet weer verder.", "I need to get going."], ["Doe voorzichtig!", "Take care!"], ["Tot de volgende keer!", "Until next time!"], ["Tot gauw!", "See you soon!"]] },
+        { "type": "dialogue", "who": "jansen", "mode": "speak", "line": "Doe voorzichtig, hè, met die kleine!", "lineEn": "Take care with the little one, eh!", "options": [
+          { "nl": "Zal ik doen! Fijne dag nog, mevrouw Jansen.", "en": "I will! Have a nice day, Mrs Jansen.", "ok": true, "reply": { "nl": "Dag lieverd!", "en": "Bye, sweetheart!" } },
+          { "nl": "Dank u, u ook!", "en": "Thank you, you too!", "ok": true, "reply": { "nl": "Dag!", "en": "Bye!" } }
+        ] },
+        { "type": "speak", "nl": "Het was gezellig! Tot de volgende keer!", "en": "It was lovely! Until next time!" },
+        { "type": "tiles", "en": "It was nice to talk to you.", "nl": "Het was gezellig om met u te praten.", "extra": ["je", "is"] },
+        { "type": "write", "who": "jansen", "message": "Dag {me}, ik heb een pakketje voor u aangenomen. Groetjes, mevrouw Jansen", "messageEn": "Hello {me}, I took in a parcel for you. Best wishes, Mrs Jansen", "task": "Reply: thank you so much! I'll come and get it this afternoon.", "answers": ["Dank u wel! Ik kom het vanmiddag halen.", "Heel erg bedankt! Ik haal het vanmiddag op."], "keywords": ["dank|bedankt", "vanmiddag", "haal|halen|ophalen"] },
+        { "type": "speak", "nl": "Dank u wel! Ik kom het vanmiddag halen.", "en": "Thank you! I'll come and get it this afternoon." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "jansen": { "name": "Mevrouw Jansen", "emoji": "👵", "color": "#e8541a", "about": "Your chatty older neighbour. Loves the baby, calls everyone kindje. Use u." },
+  "boer": { "name": "Mevrouw de Boer", "emoji": "👵🏼", "color": "#b5651d", "about": "Talks fast, knows all the weather news. Always on the park bench. Use u." },
+  "kees": { "name": "Buurman Kees", "emoji": "👴", "color": "#2a77a8", "about": "Retired neighbour with a beagle. Dog chat expert." },
+  "fleur": { "name": "Fleur", "emoji": "👩", "color": "#d6336c", "about": "Neighbour your age with two kids. Je all the way." },
+  "daan": { "name": "Daan", "emoji": "🧑‍🍳", "color": "#7a4b2a", "about": "The barista at your café. Knows your order by heart." },
+  "sanne": { "name": "Sanne", "emoji": "👩‍🦰", "color": "#2f9e44", "about": "Mum of a toddler at the café's next table." }
+}
