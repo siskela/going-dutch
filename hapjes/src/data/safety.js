@@ -1,0 +1,37 @@
+// Safety info shown on the pinned Safety screen.
+// Source: Voedingscentrum (voedingscentrum.nl/eerstehapjes). Re-check that page now and then:
+// advice gets updated, and this file is the only place to change it.
+
+export const NOT_BEFORE_ONE = [
+  { e: '🧂', t: 'Salt', d: 'No salt in her food, and none in the cooking water.' },
+  { e: '🧀', t: 'Cheese spread (smeerkaas)' },
+  { e: '🧀', t: 'Cheese' },
+  { e: '🥛', t: "Cow's milk as a drink", d: 'A little in cooking is different from a cup of milk.' },
+  { e: '🍯', t: 'Honey', d: 'Also not in baked goods or "a tiny bit on the spoon".' },
+  { e: '🌭', t: 'Liver sausage (leverworst)' },
+  { e: '🐟', t: 'Raw or pre-packed fish', d: 'e.g. smoked salmon, sushi, herring from a packet.' },
+  { e: '🥩', t: 'Raw meat', d: 'Everything cooked right through.' }
+];
+
+export const STARTING = [
+  'Start with 3–4 small spoonfuls.',
+  '1–2 times a day.',
+  'About half an hour after a milk feed, so she isn\'t too hungry or too full.',
+  'One new food at a time, so any reaction can be traced to it.',
+  'Rejection is normal: keep offering. Babies often need many tries to get used to a new taste.'
+];
+
+export const ALLERGEN_RULES = [
+  'Introduce peanut and egg once she is used to vegetables and fruit, and before 8 months.',
+  'Peanut: 100% peanut butter with no bits, thinned so there are no lumps.',
+  'Egg: always fully cooked.',
+  'Once introduced, keep giving both every week until at least her first birthday.'
+];
+
+// Red flags as listed by Voedingscentrum: call the GP (huisarts) or 112.
+export const RED_FLAGS = [
+  { e: '😮', t: 'Swelling of the lips or face', urgent: true },
+  { e: '🫁', t: 'Breathing trouble', urgent: true },
+  { e: '🔴', t: 'Hives (bultjes) that spread over the body' },
+  { e: '🤮', t: 'Repeated vomiting' }
+];

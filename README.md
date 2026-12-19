@@ -1,5 +1,7 @@
 # 🧀 Going Dutch
 
+> This repo also hosts **🥄 Eerste Hapjes**, a shared first-foods tracker, at `/hapjes/`. See [`hapjes/README.md`](hapjes/README.md).
+
 A mobile-first, game-style app for **practical spoken Dutch**: chatting with neighbours, ordering at the café and keeping up with chatty older ladies who stop for the baby and the dog.
 
 - Speaking practice with speech recognition (Web Speech API, `nl-NL`), forgiving scoring, and it always shows what it heard
