@@ -28,10 +28,26 @@ export const ALLERGEN_RULES = [
   'Once introduced, keep giving both every week until at least her first birthday.'
 ];
 
-// Red flags as listed by Voedingscentrum: call the GP (huisarts) or 112.
-export const RED_FLAGS = [
-  { e: '😮', t: 'Swelling of the lips or face', urgent: true },
-  { e: '🫁', t: 'Breathing trouble', urgent: true },
-  { e: '🔴', t: 'Hives (bultjes) that spread over the body' },
-  { e: '🤮', t: 'Repeated vomiting' }
-];
+// Red flags, worded as the parents asked. Shown on the Safety tab and from the log sheet.
+export const DISCLAIMER = 'General information, not medical advice. If in doubt, call your GP or 112.';
+
+export const CALL_112 = {
+  title: 'Call 112 straight away if, shortly after eating, she has:',
+  items: [
+    { e: '🫁', t: 'Trouble breathing, wheezing, or noisy/squeaky breathing' },
+    { e: '😮', t: 'Swelling of the tongue, lips, face or throat, or a hoarse cry' },
+    { e: '😰', t: "Sudden coughing or choking-like distress that doesn't settle" },
+    { e: '💤', t: 'Turning pale or blue, going floppy, or being unusually drowsy/hard to wake' }
+  ]
+};
+
+export const CALL_GP = {
+  title: 'Call the GP (or huisartsenpost out of hours) the same day if:',
+  items: [
+    { e: '🔴', t: 'Hives/rash that spreads beyond the mouth area' },
+    { e: '🤮', t: 'Repeated vomiting after a new food' },
+    { e: '🥜', t: "Any reaction to peanut or egg, even a mild one (pause that food until you've spoken to the doctor)" }
+  ]
+};
+
+export const MILD_NOTE = 'Mild redness around the mouth that fades quickly can be skin irritation: log it, take a photo, mention it at the next check-up.';

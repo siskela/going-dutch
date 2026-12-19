@@ -69,6 +69,9 @@ create table if not exists public.reflux (
   created_at   timestamptz not null default now()
 );
 
+-- Added later: Dutch food name. Re-running this file adds it to existing projects.
+alter table public.foods add column if not exists name_nl text;
+
 create index if not exists foods_household_idx  on public.foods  (household_id);
 create index if not exists logs_household_idx   on public.logs   (household_id, fed_at desc);
 create index if not exists reflux_household_idx on public.reflux (household_id, at desc);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Sheet, StatusPill, Dots, Trend, Photo, Field, Seg } from './ui.jsx';
 import { REACTION, STATUS, foodStats, groupLogs, refluxAfter, isConcern } from '../lib/logic.js';
-import { CATEGORIES } from '../data/library.js';
+import { CATEGORIES, nlName } from '../data/library.js';
 import { useStore, updateFood, saveFood, toast } from '../lib/store.js';
 import { fmtDateTime, fmtDay } from '../lib/format.js';
 
@@ -15,7 +15,7 @@ export default function FoodDetail({ foodId, onClose, onLog, onEditLog, startEdi
   const logs = groupLogs(s.logs)[food.id] || [];
   const st = foodStats(food, logs);
   const rf = refluxAfter(logs, s.reflux);
-  const concernLogs = logs.filter(isConcern);
+  const concernLogs = logs.filter(l => isConcern(l, food));
 
   function setStatus(v) {
     if (v === 'auto') updateFood(food.id, { status_override: null, override_at: null });
@@ -24,7 +24,7 @@ export default function FoodDetail({ foodId, onClose, onLog, onEditLog, startEdi
 
   async function shareSummary() {
     const lines = [
-      `${food.name}: ${st.tries} tries, status: ${STATUS[st.status].l}`,
+      `${food.name}${nlName(food) ? ` (${nlName(food)})` : ''}: ${st.tries} tries, status: ${STATUS[st.status].l}`,
       ...logs.map(l => `• ${fmtDateTime(l.fed_at)}: ${l.spoons ?? '?'} spoons, ${(l.reactions || []).map(k => REACTION[k]?.l).join(', ') || 'no reaction noted'}${l.cause !== 'unsure' && l.reactions?.some(k => REACTION[k]?.concern) ? ` (we think: ${l.cause})` : ''}${l.notes ? `. ${l.notes}` : ''}`),
       rf.of ? `Reflux episode within 2 h after ${rf.hit} of ${rf.of} feeds.` : ''
     ].filter(Boolean).join('\n');
@@ -38,6 +38,7 @@ export default function FoodDetail({ foodId, onClose, onLog, onEditLog, startEdi
     <Sheet title={`${food.emoji || ''} ${food.name}`} onClose={onClose}
       footer={<button className="btn primary big grow" onClick={() => onLog(food.id)}>＋ Log {food.name}</button>}>
       <div className="detail-top">
+        {nlName(food) && <div className="nl-big">🇳🇱 {nlName(food)}</div>}
         <StatusPill status={st.status} />
         {food.status_override && <small className="muted"> set by you</small>}
       </div>
@@ -94,12 +95,12 @@ export default function FoodDetail({ foodId, onClose, onLog, onEditLog, startEdi
 
 export function FoodForm({ food, onClose, onDone }) {
   const s = useStore();
-  const [v, setV] = useState(food || { name: '', emoji: '', category: 'veg', min_months: 4, weekly: false, tip: '' });
+  const [v, setV] = useState(food ? { ...food, name_nl: nlName(food) } : { name: '', name_nl: '', emoji: '', category: 'veg', min_months: 4, weekly: false, tip: '' });
   const up = (k, x) => setV(o => ({ ...o, [k]: x }));
   function save() {
     if (!v.name.trim()) return;
     const max = Math.max(0, ...s.foods.map(f => f.sort_order));
-    saveFood({ ...v, name: v.name.trim(), min_months: Number(v.min_months) || 0, sort_order: food ? v.sort_order : max + 10 });
+    saveFood({ ...v, name: v.name.trim(), name_nl: (v.name_nl || '').trim() || null, min_months: Number(v.min_months) || 0, sort_order: food ? v.sort_order : max + 10 });
     toast(food ? 'Food updated' : `${v.name} added to the end of the list`);
     onDone();
   }
@@ -113,6 +114,7 @@ export function FoodForm({ food, onClose, onDone }) {
         <Field label="Name"><input value={v.name} onChange={e => up('name', e.target.value)} placeholder="e.g. Spinach" /></Field>
         <Field label="Emoji"><input value={v.emoji || ''} onChange={e => up('emoji', e.target.value)} placeholder="🥬" maxLength={4} style={{ width: '4.5em' }} /></Field>
       </div>
+      <Field label="Dutch name" hint="Handy for shopping and the consultatiebureau"><input value={v.name_nl || ''} onChange={e => up('name_nl', e.target.value)} placeholder="e.g. spinazie" /></Field>
       <Field label="Category">
         <select value={v.category} onChange={e => up('category', e.target.value)}>
           {Object.entries(CATEGORIES).map(([k, c]) => <option key={k} value={k}>{c.emoji} {c.label}</option>)}

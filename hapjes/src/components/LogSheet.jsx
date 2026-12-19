@@ -3,6 +3,9 @@ import { Sheet, Seg, Stepper, Photo } from './ui.jsx';
 import { REACTIONS, REACTION, STATUS } from '../lib/logic.js';
 import { useStore, saveLog, deleteLog, uploadPhoto, toast, settings } from '../lib/store.js';
 import { toLocalInput, fmtDateTime, compressImage } from '../lib/format.js';
+import { RedFlags } from '../screens/Safety.jsx';
+import { MILD_NOTE } from '../data/safety.js';
+import { nlName } from '../data/library.js';
 
 export function feederNames(s) {
   const names = s.members.map(m => m.display_name);
@@ -28,6 +31,7 @@ export default function LogSheet({ foodId, log, onClose, stats, suggestion }) {
 
   const f = s.foods.find(x => x.id === food);
   const concern = reactions.some(k => REACTION[k]?.concern);
+  const mild = reactions.some(k => REACTION[k]?.mild);
   const toggle = k => setReactions(r => (r.includes(k) ? r.filter(x => x !== k) : [...r, k]));
 
   async function save() {
@@ -42,7 +46,7 @@ export default function LogSheet({ foodId, log, onClose, stats, suggestion }) {
       ...(log ? { id: log.id, created_by: log.created_by } : {}),
       food_id: f.id,
       fed_at: when ? new Date(when).toISOString() : (log?.fed_at || new Date().toISOString()),
-      spoons, fed_by: fedBy, reactions, cause: concern ? cause : 'unsure', notes: notes.trim() || null, photo_path
+      spoons, fed_by: fedBy, reactions, cause: concern && !f.weekly ? cause : 'unsure', notes: notes.trim() || null, photo_path
     });
     toast(editing ? 'Updated' : `Logged ${f.emoji || ''} ${f.name}`);
     onClose();
@@ -58,7 +62,7 @@ export default function LogSheet({ foodId, log, onClose, stats, suggestion }) {
       </>}>
       <button className="food-chosen" onClick={() => setPicking(true)}>
         <span className="food-emoji">{f?.emoji || '🍽️'}</span>
-        <span className="grow"><b>{f?.name || 'Choose a food'}</b>
+        <span className="grow"><b>{f?.name || 'Choose a food'}</b>{f && nlName(f) && <span className="nl"> · {nlName(f)}</span>}
           {f && stats?.[f.id] && <small>{stats[f.id].tries ? `Try #${stats[f.id].tries + (editing ? 0 : 1)} · ${STATUS[stats[f.id].status].l}` : 'First time! 🎉'}</small>}
         </span>
         <span className="muted">Change</span>
@@ -74,12 +78,23 @@ export default function LogSheet({ foodId, log, onClose, stats, suggestion }) {
       </div>
       {reactions.includes('gagged') && <p className="hint">Gagging is a normal reflex while learning to eat and moves food forward. Choking is silent: no coughing or crying.</p>}
 
-      {concern && (
+      {mild && !f?.weekly && <p className="hint">👄 {MILD_NOTE}</p>}
+      {(concern || mild) && f?.weekly && (
+        <div className="alert red small-alert">🥜 Any reaction to {f.name.toLowerCase()}, even a mild one: pause it until you've spoken to the doctor. Saving this marks it as “Reacted”, even if you think it's reflux.</div>
+      )}
+
+      {concern && !f?.weekly && (
         <div className="concern-box">
           <div className="section-label">What do you think caused it?</div>
           <Seg options={[{ v: 'food', l: '🍽️ The food' }, { v: 'reflux', l: '🌙 Reflux' }, { v: 'unsure', l: '🤷 Not sure' }]} value={cause} onChange={setCause} />
           <p className="hint">{cause === 'reflux' ? "Won't mark the food as a reaction. Add a note on why you think so." : 'This marks the food as "Reacted: pause & ask doctor" until you clear it.'}</p>
         </div>
+      )}
+      {(concern || mild) && (
+        <details className="rf-details">
+          <summary>🚨 When to call 112 or the GP</summary>
+          <RedFlags compact />
+        </details>
       )}
 
       <div className="row2">
@@ -116,7 +131,7 @@ function FoodPicker({ onPick, onClose, stats, suggestion }) {
   const [q, setQ] = useState('');
   const list = useMemo(() => {
     const active = s.foods.filter(f => !f.archived);
-    if (q) return active.filter(f => f.name.toLowerCase().includes(q.toLowerCase()));
+    if (q) return active.filter(f => `${f.name} ${nlName(f) || ''}`.toLowerCase().includes(q.toLowerCase()));
     const recent = [...active].filter(f => stats?.[f.id]?.lastAt).sort((a, b) => stats[b.id].lastAt - stats[a.id].lastAt).slice(0, 6);
     return [...(suggestion ? [suggestion] : []), ...recent.filter(f => f.id !== suggestion?.id), ...active.filter(f => !recent.includes(f) && f.id !== suggestion?.id).sort((a, b) => a.sort_order - b.sort_order)];
   }, [s.foods, q, stats, suggestion]);
@@ -127,7 +142,7 @@ function FoodPicker({ onPick, onClose, stats, suggestion }) {
         {list.map((f, i) => (
           <button key={f.id} className="pick" onClick={() => onPick(f.id)}>
             <span className="food-emoji">{f.emoji}</span>
-            <span className="grow">{f.name}{!q && i === 0 && suggestion?.id === f.id && <small className="tag">suggested</small>}</span>
+            <span className="grow">{f.name}{nlName(f) && <span className="nl"> · {nlName(f)}</span>}{!q && i === 0 && suggestion?.id === f.id && <small className="tag">suggested</small>}</span>
             <small className="muted">{stats?.[f.id]?.tries ? `${stats[f.id].tries}×` : 'new'}</small>
           </button>
         ))}

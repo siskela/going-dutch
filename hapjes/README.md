@@ -8,8 +8,11 @@ A mobile-first app for two parents to plan and track their baby's first solid fo
 - **Repeat tracking**: try counter, coloured acceptance dots, trend, "Offer again" nudges for rejected foods.
 - **Allergen check**: weekly ✓/✕ for peanut & egg from first introduction until her first birthday. Home warns if a week was missed.
 - **Status at a glance**: Not tried / Trying / Accepted / Reacted (pause & ask doctor), set automatically. You can override it, e.g. after the GP gives the OK. A new reaction flags the food again.
-- **Safety tab**, always one tap away: red flags with a 112 and GP call button, foods not before age 1, starting amounts, peanut & egg rules.
-- Photos, notes, a "Share summary" for the GP per food, CSV/JSON export.
+- **Safety tab**, always one tap away: red flags in two tiers (call 112 now / call the GP the same day) with call buttons, foods not before age 1, starting amounts, peanut & egg rules. The red flags also appear in the log sheet as soon as you tick a symptom.
+- **Peanut & egg rule**: any reaction to them, even mild redness round the mouth, pauses the food until you've spoken to the doctor. For other foods, mild redness alone is just logged.
+- **History**: timeline filterable by food and by reaction. **Export** a PDF report (summary, possible reactions, peanut & egg weeks, foods tried with Dutch names, full log) or a CSV for the consultatiebureau/GP.
+- English UI with the **Dutch name** next to every food. **Dark mode** (auto, or set it in Settings) for night feeds.
+- Photos, notes, a "Share summary" for the GP per food, JSON backup.
 - Works offline: logs made without signal wait and sync when you're back online.
 
 Nothing personal (names, dates) is in this repository. You enter it in the app, and it's stored in **your** Supabase project.
@@ -75,6 +78,12 @@ Instead of pasting the URL and key on each phone, add two repository **variables
 
 ## Try it without Supabase
 On the first screen, tap **"Try it first (demo)"**. Everything works, but data stays in that browser only and there's no syncing. Settings → *Leave demo* wipes it.
+
+## About the PDF export
+History → Export → *PDF report* shows a preview. Tap *Save as PDF / print* and pick **Save as PDF** in the print screen. On Android/Chrome this works from the installed app too. On iPhone, printing from a Home Screen app has been unreliable in some iOS versions. If nothing happens, open the same address in Safari itself and export from there, or use the CSV.
+
+## Updating
+When a new version adds database changes (like the Dutch food names), run `supabase/schema.sql` again in the SQL Editor. It only adds what's missing, and your data stays.
 
 ## Changing things
 | What | Where |

@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Seg, Photo } from '../components/ui.jsx';
-import { REACTION, REFLUX_SYMPTOMS, groupLogs, refluxAfter, allergenWeeks } from '../lib/logic.js';
+import { Seg, Photo, Sheet } from '../components/ui.jsx';
+import Report from '../components/Report.jsx';
+import { toCsv, download } from '../lib/export.js';
+import { nlName } from '../data/library.js';
+import { REACTIONS, REACTION, REFLUX_SYMPTOMS, groupLogs, refluxAfter, allergenWeeks, isConcern } from '../lib/logic.js';
 import { useStore } from '../lib/store.js';
 import { fmtDate, fmtTime, fmtDay, dayKey } from '../lib/format.js';
 
@@ -11,15 +14,27 @@ export default function History({ ctx }) {
   const { open } = ctx;
   const [tab, setTab] = useState('timeline');
   const [limit, setLimit] = useState(14);
+  const [foodF, setFoodF] = useState('');
+  const [reactF, setReactF] = useState('');
+  const [exporting, setExporting] = useState(false);
+  const [report, setReport] = useState(null);
   const food = id => s.foods.find(f => f.id === id);
+  const triedFoods = useMemo(() => {
+    const ids = new Set(s.logs.map(l => l.food_id));
+    return s.foods.filter(f => ids.has(f.id)).sort((a, b) => a.name.localeCompare(b.name));
+  }, [s.logs, s.foods]);
 
   const days = useMemo(() => {
-    const items = [...s.logs.map(l => ({ ...l, kind: 'log', t: l.fed_at })), ...s.reflux.map(r => ({ ...r, kind: 'reflux', t: r.at }))]
+    const logMatch = l => (!foodF || l.food_id === foodF) && (!reactF || reactF === 'feeds' || (reactF === 'concern' ? isConcern(l, food(l.food_id)) || (l.reactions || []).some(k => REACTION[k]?.concern || REACTION[k]?.mild) : (l.reactions || []).includes(reactF)));
+    const showReflux = !foodF && (!reactF || reactF === 'reflux');
+    const items = [...(reactF === 'reflux' ? [] : s.logs.filter(logMatch).map(l => ({ ...l, kind: 'log', t: l.fed_at }))), ...(showReflux ? s.reflux.map(r => ({ ...r, kind: 'reflux', t: r.at })) : [])]
       .sort((a, b) => new Date(b.t) - new Date(a.t));
     const by = new Map();
     for (const e of items) { const k = dayKey(e.t); if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
     return [...by.values()];
-  }, [s.logs, s.reflux]);
+  }, [s.logs, s.reflux, s.foods, foodF, reactF]);
+  const filtered = foodF || reactF;
+  const shown = days.reduce((a, d) => a + d.length, 0);
 
   const refluxTable = useMemo(() => {
     const by = groupLogs(s.logs);
@@ -33,11 +48,25 @@ export default function History({ ctx }) {
 
   return (
     <div className="screen">
-      <header className="screen-head"><h1>History</h1></header>
+      <header className="screen-head"><h1>History</h1><button className="btn small primary" onClick={() => setExporting(true)}>⬇️ Export</button></header>
       <Seg options={[{ v: 'timeline', l: 'Timeline' }, { v: 'reflux', l: 'Reflux vs food' }, { v: 'allergens', l: 'Allergens' }]} value={tab} onChange={setTab} />
 
       {tab === 'timeline' && <>
-        {!days.length && <p className="muted pad">Nothing logged yet.</p>}
+        <div className="filters">
+          <select value={foodF} onChange={e => setFoodF(e.target.value)} aria-label="Filter by food">
+            <option value="">All foods</option>
+            {triedFoods.map(f => <option key={f.id} value={f.id}>{f.emoji} {f.name}{nlName(f) ? ` · ${nlName(f)}` : ''}</option>)}
+          </select>
+          <select value={reactF} onChange={e => setReactF(e.target.value)} aria-label="Filter by reaction">
+            <option value="">Everything</option>
+            <option value="concern">⚠️ Any symptom</option>
+            {REACTIONS.map(x => <option key={x.k} value={x.k}>{x.e} {x.l}</option>)}
+            <option value="feeds">🥄 Feeds only</option>
+            <option value="reflux">🌙 Reflux episodes only</option>
+          </select>
+        </div>
+        {filtered && <div className="filter-note">{shown} entr{shown === 1 ? 'y' : 'ies'} <button className="link" onClick={() => { setFoodF(''); setReactF(''); }}>Clear filters</button></div>}
+        {!days.length && <p className="muted pad">{filtered ? 'Nothing matches these filters.' : 'Nothing logged yet.'}</p>}
         {days.slice(0, limit).map(items => (
           <div key={dayKey(items[0].t)}>
             <div className="section-label">{fmtDate(items[0].t)} <small className="muted">· {items.filter(i => i.kind === 'log').length} feeds{items.some(i => i.kind === 'reflux') ? ` · ${items.filter(i => i.kind === 'reflux').length} reflux` : ''}</small></div>
@@ -107,6 +136,34 @@ export default function History({ ctx }) {
           <p className="hint">Weeks run Monday to Sunday. Keep giving both every week until at least her first birthday ({fmtDay(new Date(new Date(s.household.birth_date).setFullYear(new Date(s.household.birth_date).getFullYear() + 1)))}).</p>
         </div>
       )}
+      {exporting && <ExportSheet onClose={() => setExporting(false)} onReport={from => { setExporting(false); setReport({ from }); }} />}
+      {report && <Report household={s.household} foods={s.foods} logs={s.logs} reflux={s.reflux} from={report.from} onClose={() => setReport(null)} />}
     </div>
+  );
+}
+
+function ExportSheet({ onClose, onReport }) {
+  const s = useStore();
+  const [range, setRange] = useState('28');
+  const from = range === 'all' ? null : new Date(Date.now() - Number(range) * 86400000);
+  const inRange = d => !from || new Date(d) >= from;
+  function csv() {
+    download(`${s.household.baby_name.toLowerCase().replace(/\W+/g, '-')}-hapjes-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8',
+      toCsv({ foods: s.foods, logs: s.logs.filter(l => inRange(l.fed_at)), reflux: s.reflux.filter(r => inRange(r.at)) }));
+    onClose();
+  }
+  return (
+    <Sheet title="Export for the consultatiebureau / GP" onClose={onClose}>
+      <div className="section-label">Period</div>
+      <Seg value={range} onChange={setRange} options={[{ v: '28', l: 'Last 4 weeks' }, { v: '91', l: '3 months' }, { v: 'all', l: 'Everything' }]} />
+      <div className="export-opts">
+        <button className="export-opt" onClick={() => onReport(from)}>
+          <span>📄</span><div><b>PDF report</b><small>Summary, possible reactions, peanut & egg weeks, foods tried, full log. Preview first, then save as PDF.</small></div>
+        </button>
+        <button className="export-opt" onClick={csv}>
+          <span>📊</span><div><b>CSV spreadsheet</b><small>Every feed and reflux episode, one row each. Opens in Excel, Numbers or Google Sheets.</small></div>
+        </button>
+      </div>
+    </Sheet>
   );
 }

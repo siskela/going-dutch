@@ -18,6 +18,13 @@ test('status: rash → reacted, but not when put down to reflux', () => {
   assert.equal(foodStats(foods[0], [log('f0', '2027-01-15', ['vomit'], { cause: 'reflux' })]).status, 'trying');
 });
 
+test('mild mouth redness: not a reaction for veg, but pauses peanut/egg (even if put down to reflux)', () => {
+  const pb = foods.find(f => f.name === 'Peanut butter');
+  assert.equal(foodStats(foods[0], [log('f0', '2027-01-15', ['neutral', 'mouth'])]).status, 'trying');
+  assert.equal(foodStats(pb, [log(pb.id, '2027-01-15', ['neutral', 'mouth'])]).status, 'reacted');
+  assert.equal(foodStats(pb, [log(pb.id, '2027-01-15', ['vomit'], { cause: 'reflux' })]).status, 'reacted');
+});
+
 test('status: doctor-cleared override holds until a new reaction', () => {
   const f = { ...foods[0], status_override: 'trying', override_at: '2027-01-20' };
   const l = [log('f0', '2027-01-15', ['rash'])];

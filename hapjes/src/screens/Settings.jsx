@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Sheet, Field } from '../components/ui.jsx';
 import { useStore, updateHousehold, updateSettings, settings, updateMyName, signOut, toast, isDemo, leaveDemo } from '../lib/store.js';
 import { getConfig, makeJoinLink } from '../lib/backend.js';
-import { REACTION } from '../lib/logic.js';
+import { toCsv, download } from '../lib/export.js';
+import { THEMES, getTheme, setTheme } from '../lib/theme.js';
+import { Seg } from '../components/ui.jsx';
 import { myName } from '../components/LogSheet.jsx';
 
 export default function Settings({ onClose }) {
@@ -29,24 +31,15 @@ export default function Settings({ onClose }) {
     try { if (navigator.share) await navigator.share({ title: 'Eerste Hapjes', text }); else { await navigator.clipboard.writeText(link); toast('Invite link copied'); } } catch {}
   }
 
-  function download(name, type, body) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([body], { type }));
-    a.download = name; a.click();
-  }
   const exportJson = () => download('hapjes-backup.json', 'application/json', JSON.stringify({ household: h, foods: s.foods, logs: s.logs, reflux: s.reflux, exported: new Date().toISOString() }, null, 2));
-  function exportCsv() {
-    const food = id => s.foods.find(f => f.id === id)?.name || '';
-    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const rows = [['type', 'time', 'food', 'spoons', 'fed_by', 'reactions', 'cause', 'severity', 'notes'],
-      ...s.logs.map(l => ['feed', l.fed_at, food(l.food_id), l.spoons, l.fed_by, (l.reactions || []).map(k => REACTION[k]?.l).join('; '), l.cause, '', l.notes]),
-      ...s.reflux.map(r => ['reflux', r.at, '', '', '', (r.symptoms || []).join('; '), '', r.severity, r.notes])]
-      .sort((a, b) => (a[1] < b[1] ? -1 : 1));
-    download('hapjes-log.csv', 'text/csv', rows.map(r => r.map(q).join(',')).join('\n'));
-  }
+  const exportCsv = () => download('hapjes-log.csv', 'text/csv;charset=utf-8', toCsv(s));
 
   return (
     <Sheet title="Settings" onClose={onClose} footer={<button className="btn primary big grow" onClick={save}>Save</button>}>
+      <div className="section-label">Appearance</div>
+      <ThemePicker />
+      <p className="hint">Auto follows your phone's dark mode. This setting is per phone.</p>
+
       <div className="section-label">Baby</div>
       <Field label="Name"><input value={baby.baby_name} onChange={e => setBaby({ ...baby, baby_name: e.target.value })} /></Field>
       <div className="row2">
@@ -84,4 +77,9 @@ export default function Settings({ onClose }) {
         : <button className="btn ghost danger" onClick={() => confirm('Sign out on this phone?') && signOut()}>Sign out</button>}
     </Sheet>
   );
+}
+
+function ThemePicker() {
+  const [t, setT] = useState(getTheme());
+  return <Seg value={t} onChange={v => { setTheme(v); setT(v); }} options={THEMES} />;
 }

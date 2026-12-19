@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StatusPill, Dots } from '../components/ui.jsx';
-import { CATEGORIES } from '../data/library.js';
+import { CATEGORIES, nlName } from '../data/library.js';
 import { STATUS } from '../lib/logic.js';
 import { useStore, reorderFoods } from '../lib/store.js';
 
@@ -30,7 +30,7 @@ export default function Foods({ ctx }) {
       <button className="food-row-main" onClick={() => open({ type: 'food', id: f.id })}>
         <span className="food-emoji">{f.emoji}</span>
         <span className="grow">
-          <b>{f.name}</b>
+          <b>{f.name}</b>{nlName(f) && <span className="nl"> · {nlName(f)}</span>}
           <span className="food-meta"><StatusPill status={stats[f.id]?.status} short />{stats[f.id]?.tries > 0 && <small>{stats[f.id].tries}×</small>}{f.weekly && <small className="tag">weekly</small>}{f.min_months > 4 && <small className="muted">{f.min_months}m+</small>}</span>
         </span>
         {stats[f.id]?.scores.length > 0 && <Dots scores={stats[f.id].scores} max={6} />}

@@ -1,25 +1,37 @@
-import { NOT_BEFORE_ONE, STARTING, ALLERGEN_RULES, RED_FLAGS } from '../data/safety.js';
+import { NOT_BEFORE_ONE, STARTING, ALLERGEN_RULES, CALL_112, CALL_GP, MILD_NOTE, DISCLAIMER } from '../data/safety.js';
 import { settings, useStore } from '../lib/store.js';
 
-export default function Safety({ ctx }) {
+export const telHref = n => `tel:${n.replace(/[^\d+]/g, '')}`;
+
+/** The red-flag block: used on the Safety tab and (compact) in the log sheet. */
+export function RedFlags({ onAddGp, compact }) {
   const gp = settings().gpPhone;
+  return (
+    <section className={'redflags' + (compact ? ' compact' : '')} aria-label="Red flags">
+      <p className="disclaimer">{DISCLAIMER}</p>
+      <div className="rf-block rf-112">
+        <div className="rf-title">🚨 {CALL_112.title}</div>
+        <ul className="flag-list">{CALL_112.items.map(f => <li key={f.t}><span>{f.e}</span>{f.t}</li>)}</ul>
+        <a className="btn danger-solid big wide" href="tel:112">📞 Call 112</a>
+      </div>
+      <div className="rf-block rf-gp">
+        <div className="rf-title">🩺 {CALL_GP.title}</div>
+        <ul className="flag-list">{CALL_GP.items.map(f => <li key={f.t}><span>{f.e}</span>{f.t}</li>)}</ul>
+        {gp ? <a className="btn amber-solid big wide" href={telHref(gp)}>📞 Call GP</a>
+          : onAddGp && <button className="btn ghost big wide" onClick={onAddGp}>Add your GP's number</button>}
+      </div>
+      <p className="rf-mild">👄 {MILD_NOTE}</p>
+    </section>
+  );
+}
+
+export default function Safety({ ctx }) {
   const baby = useStore().household?.baby_name || 'your baby';
   return (
     <div className="screen">
       <header className="screen-head"><h1>Safety</h1></header>
 
-      <div className="card red-card">
-        <div className="card-title">🚨 Call your GP or 112 if you see</div>
-        <ul className="flag-list">
-          {RED_FLAGS.map(f => <li key={f.t}><span>{f.e}</span>{f.t}</li>)}
-        </ul>
-        <div className="call-row">
-          <a className="btn danger-solid big" href="tel:112">📞 112</a>
-          {gp ? <a className="btn ghost big" href={`tel:${gp.replace(/[^\d+]/g, '')}`}>📞 GP</a>
-            : <button className="btn ghost big" onClick={() => ctx.open({ type: 'settings' })}>Add GP number</button>}
-        </div>
-        <p className="hint">Breathing trouble or a swelling face/lips: 112. Outside GP hours, call the huisartsenpost.</p>
-      </div>
+      <div className="card"><RedFlags onAddGp={() => ctx.open({ type: 'settings' })} /></div>
 
       <div className="card">
         <div className="card-title">🚫 Not before age 1</div>

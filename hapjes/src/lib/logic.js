@@ -6,7 +6,8 @@ export const REACTIONS = [
   { k: 'face',    e: '😖', l: 'Made a face', score: 0 },
   { k: 'spat',    e: '😝', l: 'Spat out',    score: -1 },
   { k: 'gagged',  e: '😵', l: 'Gagged',      score: 0 },
-  { k: 'rash',    e: '🔴', l: 'Rash',        concern: true },
+  { k: 'mouth',   e: '👄', l: 'Red round mouth', mild: true },
+  { k: 'rash',    e: '🔴', l: 'Rash / hives', concern: true },
   { k: 'tummy',   e: '😣', l: 'Tummy upset', concern: true },
   { k: 'vomit',   e: '🤮', l: 'Vomiting',    concern: true },
   { k: 'other',   e: '✏️', l: 'Other' }
@@ -38,8 +39,18 @@ export function scoreOf(log) {
   return s.length ? s.reduce((a, b) => a + b, 0) / s.length : null;
 }
 
-/** A log counts as a possible food reaction if it has a concern symptom and wasn't put down to reflux. */
-export const isConcern = log => (log.reactions || []).some(k => REACTION[k]?.concern) && log.cause !== 'reflux';
+/**
+ * Does this log count as a possible food reaction (→ status "reacted")?
+ * - Normal foods: rash, tummy upset or vomiting, unless you put it down to reflux.
+ *   Mild redness round the mouth alone doesn't count (often skin irritation).
+ * - Peanut, egg and other weekly allergens: ANY reaction counts, even mild, even if you suspect
+ *   reflux: pause the food until you've spoken to the doctor.
+ */
+export function isConcern(log, food) {
+  const r = log.reactions || [];
+  if (food?.weekly) return r.some(k => REACTION[k]?.concern || REACTION[k]?.mild);
+  return r.some(k => REACTION[k]?.concern) && log.cause !== 'reflux';
+}
 
 export function groupLogs(logs) {
   const by = {};
@@ -60,7 +71,7 @@ export function foodStats(food, logs = []) {
     trend = d > 0.4 ? 'up' : d < -0.4 ? 'down' : 'flat';
   }
   const overrideAt = food.override_at ? t(food.override_at) : 0;
-  const concerns = logs.filter(isConcern);
+  const concerns = logs.filter(l => isConcern(l, food));
   const newConcern = concerns.some(l => t(l.fed_at) > overrideAt);
   const lastTwo = scores.slice(-2);
   const autoAccepted = lastTwo.length === 2 && lastTwo.every(s => s >= 1);

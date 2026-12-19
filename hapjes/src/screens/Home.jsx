@@ -2,6 +2,9 @@ import { StatusPill, Dots } from '../components/ui.jsx';
 import { REACTION, formatAge, addMonths, ageMonths } from '../lib/logic.js';
 import { useStore } from '../lib/store.js';
 import { fmtTime, fmtDay, ago, dayKey } from '../lib/format.js';
+import { nlName } from '../data/library.js';
+
+const NL = ({ f }) => (nlName(f) ? <span className="nl"> · {nlName(f)}</span> : null);
 
 export default function Home({ ctx }) {
   const s = useStore();
@@ -65,7 +68,7 @@ export default function Home({ ctx }) {
           <div className="next-item continue">
             <span className="food-emoji big">{sug.continueWith.emoji}</span>
             <div className="grow">
-              <b>Keep going with {sug.continueWith.name}</b>
+              <b>Keep going with {sug.continueWith.name}</b><NL f={sug.continueWith} />
               <div className="muted">Day {sug.continueDay} of {ctx.settings.newFoodGapDays}. One new food at a time keeps reactions traceable.</div>
             </div>
             <button className="btn primary" onClick={() => open({ type: 'log', foodId: sug.continueWith.id })}>Log</button>
@@ -75,7 +78,7 @@ export default function Home({ ctx }) {
           <div className={'next-item' + (sug.continueWith ? ' later' : '')}>
             <span className="food-emoji big">{sug.next.emoji}</span>
             <div className="grow">
-              <b>{sug.continueWith ? 'Then: ' : 'Next new food: '}{sug.next.name}</b>
+              <b>{sug.continueWith ? 'Then: ' : 'Next new food: '}{sug.next.name}</b><NL f={sug.next} />
               {sug.next.weekly && <div className="tag-line">Allergen · introduce before {fmtDay(eightMo)}{age >= 7 ? ' ⏰' : ''}</div>}
               {sug.next.tip && <div className="muted small">{sug.next.tip}</div>}
             </div>
@@ -95,7 +98,7 @@ export default function Home({ ctx }) {
           {nudgeList.slice(0, 3).map(f => (
             <button key={f.id} className="nudge" onClick={() => open({ type: 'log', foodId: f.id })}>
               <span className="food-emoji">{f.emoji}</span>
-              <span className="grow">{f.name}<small> · {stats[f.id].tries} tries · last {ago(stats[f.id].lastAt)}</small></span>
+              <span className="grow">{f.name}<NL f={f} /><small> · {stats[f.id].tries} tries · last {ago(stats[f.id].lastAt)}</small></span>
               <Dots scores={stats[f.id].scores} max={6} />
             </button>
           ))}
