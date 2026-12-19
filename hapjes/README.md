@@ -61,7 +61,7 @@ After this branch is merged into `main`, GitHub Pages publishes it at:
 
 1. On your phone, open that address. Paste the Project URL and key → *Connect*.
 2. *Create account* (email + password) → *Start fresh* → your first name, baby's name, date of birth. The start date fills in at 4 months.
-3. Install it: **Android/Chrome**: menu ⋮ → *Add to Home screen*. **iPhone/Safari**: Share → *Add to Home Screen*.
+3. Install it: in **Chrome**, menu ⋮ → *Add to Home screen* → *Install* (on some phones it says *Install app*). It then opens full-screen from its own icon, like a normal app.
 
 ### 6. Add your partner
 1. In the app: ⚙️ Settings → **Invite your partner**. This shares a link containing the connection details and your invite code.
@@ -80,7 +80,12 @@ Instead of pasting the URL and key on each phone, add two repository **variables
 On the first screen, tap **"Try it first (demo)"**. Everything works, but data stays in that browser only and there's no syncing. Settings → *Leave demo* wipes it.
 
 ## About the PDF export
-History → Export → *PDF report* shows a preview. Tap *Save as PDF / print* and pick **Save as PDF** in the print screen. On Android/Chrome this works from the installed app too. On iPhone, printing from a Home Screen app has been unreliable in some iOS versions. If nothing happens, open the same address in Safari itself and export from there, or use the CSV.
+History → Export → *PDF report* shows a preview first. Then:
+1. Tap **Save as PDF / print**. Chrome's print screen opens.
+2. At the top, tap the printer name and pick **Save as PDF**.
+3. Tap the round blue **PDF** button and choose where to save it (e.g. Downloads).
+
+You can then share the file via WhatsApp or email, or just show it on your phone at the appointment. This works from the installed app as well as in Chrome.
 
 ## Updating
 When a new version adds database changes (like the Dutch food names), run `supabase/schema.sql` again in the SQL Editor. It only adds what's missing, and your data stays.
